@@ -2,7 +2,7 @@
 
 AI-assisted wildlife identification, sighting records and conservation monitoring.
 
-Photograph an animal and EcoTracker identifies the species with Google Gemini, checks its
+Photograph an animal and EcoTracker identifies the species with LLM, checks its
 IUCN Red List status, records a geotagged sighting, raises alerts for threatened species and
 turns everything into biodiversity analytics. It ships as a Streamlit web app and a FastAPI
 REST API that share one service layer.
