@@ -1,5 +1,5 @@
-from pathlib import Path
 from datetime import datetime
+from pathlib import Path
 
 
 class EcoLogger:
@@ -47,7 +47,6 @@ class EcoLogger:
 
         with open(
             self.log_path,
-            "r",
             encoding="utf-8"
         ) as file:
 
