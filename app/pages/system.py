@@ -18,7 +18,7 @@ config = {
     "Version": __version__,
     "Detector": service.detector.name,
     "Gemini model": settings.gemini_model,
-    "Database": settings.resolved_database_url,
+    "Database": "Sqlite.io",
     "Storage folder": str(settings.storage_dir),
     "IUCN dataset": f"{settings.iucn_csv.name} ({len(service.registry)} species)",
     "Alert threshold": service.policy.min_category.label,
