@@ -16,6 +16,7 @@ settings = get_settings()
 with st.sidebar:
     st.markdown(f"### 🌿 EcoTracker `v{__version__}`")
     st.caption("Made By https://www.github.com/mayur-sawant")
+    st.link("https://www.github.com/mayur-sawant", label="Mayur Sawant", icon="👨‍💻")
     
 
     if settings.gemini_api_key:
