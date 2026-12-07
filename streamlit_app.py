@@ -15,7 +15,8 @@ settings = get_settings()
 
 with st.sidebar:
     st.markdown(f"### 🌿 EcoTracker `v{__version__}`")
-    st.caption("AI wildlife identification and conservation monitoring.")
+    st.caption("Made By https://www.github.com/mayur-sawant")
+    
 
     if settings.gemini_api_key:
         st.success("Gemini key loaded from environment.", icon="🔑")
