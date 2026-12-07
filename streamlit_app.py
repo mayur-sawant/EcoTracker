@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+import os
+
 import streamlit as st
+from streamlit.errors import StreamlitSecretNotFoundError
 
 from app.ui import get_service, inject_css
 from ecotracker import __version__
 from ecotracker.config import get_settings
+
+try:
+    database_url = st.secrets.get("DATABASE_URL")
+except StreamlitSecretNotFoundError:
+    database_url = None
+if database_url:
+    os.environ["DATABASE_URL"] = str(database_url)
 
 st.set_page_config(page_title="EcoTracker", page_icon="🌿", layout="wide")
 inject_css()

@@ -78,13 +78,20 @@ All settings are optional environment variables, usually placed in `.env`.
 | `ECOTRACKER_GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model name |
 | `ECOTRACKER_DETECTOR` | `auto` | `auto`, `gemini` or `demo` |
 | `ECOTRACKER_STORAGE_DIR` | `./storage` | Database, images and logs |
-| `DATABASE_URL` | SQLite in storage | Any SQLAlchemy URL, e.g. PostgreSQL |
+| `DATABASE_URL` | SQLite in storage | SQLAlchemy URL; supports local SQLite, SQLite Cloud, or PostgreSQL |
 | `ECOTRACKER_ALERT_MIN_STATUS` | `VU` | Lowest IUCN category that raises an alert |
 | `ECOTRACKER_ALERT_WEBHOOK_URL` | none | Slack or Discord webhook for alerts |
 | `ECOTRACKER_API_TOKEN` | none | Required `X-API-Key` value for the REST API |
 | `ECOTRACKER_FUZZY_CUTOFF` | `0.85` | Name-matching strictness |
 | `ECOTRACKER_DUPLICATE_DISTANCE` | `6` | Perceptual-hash bits for duplicate detection |
 | `ECOTRACKER_MAX_IMAGE_MB` | `15` | Upload size limit |
+
+For Streamlit Community Cloud, add `DATABASE_URL` under **App settings → Secrets** using
+the full connection string copied from your SQLite Cloud dashboard, for example
+`sqlitecloud://<host>:8860/<database>.sqlite?apikey=<api-key>`. Do not commit the real
+connection string. The app creates any missing tables at startup. Existing local records are
+not copied automatically. Uploaded photos remain in local storage, so they need separate
+persistent object storage if they must survive redeployments.
 
 ## REST API example
 

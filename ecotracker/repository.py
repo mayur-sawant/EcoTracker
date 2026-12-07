@@ -12,11 +12,13 @@ from ecotracker.imaging import hamming_distance
 from ecotracker.models import Alert, IdentificationCache, Sighting
 
 SIGHTING_FRAME_COLUMNS = [
-    "id", "created_at", "observed_at", "common_name", "scientific_name", "taxonomic_class",
+    "id", "created_at", "observed_at", "common_name", 
+    "scientific_name", "taxonomic_class",
     "confidence", "individual_count", "status", "status_code", "population", "match_type",
     "latitude", "longitude", "location_source", "observer", "notes", "image_path",
     "image_sha256", "duplicate_of_id", "verified", "detector",
 ]
+
 
 
 def _filtered(
