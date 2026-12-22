@@ -214,6 +214,7 @@ class EcoTrackerService:
                 observer=(observer or "").strip() or None,
                 notes=(notes or "").strip() or None,
                 image_path=str(image_path),
+                image_data=image_path.read_bytes(),
                 image_sha256=prepared.sha256,
                 image_dhash=prepared.dhash,
                 duplicate_of_id=result.duplicate_of_id,
@@ -267,6 +268,20 @@ class EcoTrackerService:
         with self.session() as session:
             sighting = repository.get_sighting(session, sighting_id)
             return SightingOut.model_validate(sighting) if sighting else None
+
+    def get_sighting_image(self, sighting_id: int) -> bytes | None:
+        """Return the stored JPEG, using legacy file storage when still available."""
+        with self.session() as session:
+            sighting = repository.get_sighting(session, sighting_id)
+            if sighting is None:
+                return None
+            if sighting.image_data:
+                return sighting.image_data
+            if sighting.image_path:
+                path = Path(sighting.image_path)
+                if path.is_file():
+                    return path.read_bytes()
+            return None
 
     def update_sighting(self, sighting_id: int, update: SightingUpdate) -> SightingOut | None:
         """Apply a reviewer correction; a changed species name re-runs the IUCN lookup."""

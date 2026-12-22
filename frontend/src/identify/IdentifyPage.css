@@ -48,6 +48,20 @@
   background: #f1f6ed;
 }
 
+.upload-box.has-preview {
+  min-height: 0;
+  padding: 12px;
+}
+
+.upload-preview {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  border-radius: 7px;
+  object-fit: contain;
+  background: #eef2ec;
+}
+
 .upload-box input {
   width: 1px;
   height: 1px;

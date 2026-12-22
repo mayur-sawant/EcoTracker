@@ -78,6 +78,8 @@
 .sighting-facts dd { margin: 0.2rem 0 0; color: #25382c; overflow-wrap: anywhere; }
 .text-button { border: 0; padding: 0.35rem 0; color: #287345; background: transparent; font: inherit; font-weight: 650; cursor: pointer; }
 .sighting-editor { padding: 1.4rem; }
+.sighting-record-image { display: block; width: 100%; max-height: 480px; margin-top: 1.2rem; border-radius: 12px; object-fit: contain; background: #eef2ec; }
+.sighting-image-loading,.sighting-image-unavailable { margin: 1rem 0 0; color: #69796e; font-size: 0.9rem; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .section-heading h2 { margin: 0; color: #193c28; }
 .eyebrow { margin: 0 0 0.35rem; color: #62826a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; }

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-from sqlalchemy import create_engine, event
+from sqlalchemy import LargeBinary, create_engine, event, inspect, text
 from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
@@ -37,6 +37,16 @@ def init_db(engine: Engine) -> None:
     from ecotracker import models  # noqa: F401  (registers tables)
 
     Base.metadata.create_all(engine)
+    # create_all creates new tables but does not add columns to existing tables.
+    # Add the optional image column for existing SQLite and PostgreSQL databases.
+    if "image_data" not in {column["name"] for column in inspect(engine).get_columns("sightings")}:
+        sql_type = LargeBinary().compile(dialect=engine.dialect)
+        if engine.dialect.name == "postgresql":
+            statement = f"ALTER TABLE sightings ADD COLUMN IF NOT EXISTS image_data {sql_type}"
+        else:
+            statement = f"ALTER TABLE sightings ADD COLUMN image_data {sql_type}"
+        with engine.begin() as connection:
+            connection.execute(text(statement))
 
 
 def make_session_factory(engine: Engine) -> sessionmaker[Session]:

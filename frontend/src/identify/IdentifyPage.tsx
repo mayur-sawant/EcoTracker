@@ -1,15 +1,27 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { identifyImage, type IdentificationResult } from "./api";
 import "./IdentifyPage.css";
 
 function IdentifyPage() {
   const [image, setImage] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [observer, setObserver] = useState("");
   const [notes, setNotes] = useState("");
   const [save, setSave] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<IdentificationResult | null>(null);
+
+  useEffect(() => {
+    if (!image) {
+      setPreviewUrl(null);
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(image);
+    setPreviewUrl(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [image]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -52,10 +64,14 @@ function IdentifyPage() {
         </div>
 
         <form onSubmit={handleSubmit}>
-          <label className="upload-box">
-            <span className="upload-symbol" aria-hidden="true">＋</span>
-            <strong>{image ? "Choose a different photo" : "Choose a photo"}</strong>
-            <small>JPG, PNG, or WebP · up to 15 MB</small>
+          <label className={`upload-box ${previewUrl ? "has-preview" : ""}`}>
+            {previewUrl ? (
+              <img className="upload-preview" src={previewUrl} alt={`Preview of ${image?.name ?? "selected wildlife photo"}`} />
+            ) : (
+              <span className="upload-symbol" aria-hidden="true">＋</span>
+            )}
+            <strong>{image ? "Click to choose a different photo" : "Choose a photo"}</strong>
+            <small>{image ? image.name : "JPG, PNG, or WebP · up to 15 MB"}</small>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"

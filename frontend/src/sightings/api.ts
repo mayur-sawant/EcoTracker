@@ -132,3 +132,11 @@ export async function updateSighting(
 
   return (await response.json()) as Sighting;
 }
+
+export async function getSightingImage(id: number): Promise<Blob> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/sightings/${id}/image`, {
+    headers: apiHeaders(),
+  });
+  if (!response.ok) throw new Error(await getApiErrorMessage(response));
+  return response.blob();
+}

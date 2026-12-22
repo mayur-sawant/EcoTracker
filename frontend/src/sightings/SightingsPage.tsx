@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { getSightings, getStats, updateSighting, type Sighting, type Stats } from "./api";
+import { getSightingImage, getSightings, getStats, updateSighting, type Sighting, type Stats } from "./api";
 import "./SightingsPage.css";
 
 
@@ -70,6 +70,25 @@ function SightingEditor({
   onClose: () => void;
   onSaved: (updated: Sighting) => void;
 }) {
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [imageUnavailable, setImageUnavailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    let objectUrl: string | null = null;
+    getSightingImage(sighting.id)
+      .then((image) => {
+        if (!active) return;
+        objectUrl = URL.createObjectURL(image);
+        setImageUrl(objectUrl);
+      })
+      .catch(() => { if (active) setImageUnavailable(true); });
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [sighting.id]);
+
   const [commonName, setCommonName] = useState(sighting.common_name);
   const [scientificName, setScientificName] = useState(
     sighting.scientific_name,
@@ -121,6 +140,14 @@ function SightingEditor({
           Close
         </button>
       </div>
+
+      {imageUrl ? (
+        <img className="sighting-record-image" src={imageUrl} alt={`Uploaded photo for ${sighting.common_name}`} />
+      ) : imageUnavailable ? (
+        <p className="sighting-image-unavailable">Saved image is unavailable for this record.</p>
+      ) : (
+        <p className="sighting-image-loading">Loading saved image…</p>
+      )}
 
       <form className="sighting-edit-form" onSubmit={handleSave}>
         <label>

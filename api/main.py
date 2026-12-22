@@ -20,6 +20,7 @@ from fastapi import (
     HTTPException,
     Query,
     Request,
+    Response,
     UploadFile,
     status,
 )
@@ -126,6 +127,14 @@ def create_app(service: EcoTrackerService | None = None) -> FastAPI:
         if sighting is None:
             raise HTTPException(status.HTTP_404_NOT_FOUND, "Sighting not found.")
         return sighting
+
+    @app.get("/api/v1/sightings/{sighting_id}/image", tags=["sightings"],
+             dependencies=PROTECTED)
+    def get_sighting_image(sighting_id: int, svc: Service) -> Response:
+        image = svc.get_sighting_image(sighting_id)
+        if image is None:
+            raise HTTPException(status.HTTP_404_NOT_FOUND, "Sighting image not found.")
+        return Response(image, media_type="image/jpeg", headers={"Cache-Control": "private, max-age=3600"})
 
     @app.patch("/api/v1/sightings/{sighting_id}", response_model=SightingOut,
                tags=["sightings"], dependencies=PROTECTED)

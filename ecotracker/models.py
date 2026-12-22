@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import JSON, Boolean, DateTime, Float, ForeignKey, Integer, LargeBinary, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from ecotracker.db import Base
@@ -41,6 +41,7 @@ class Sighting(Base):
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     image_path: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    image_data: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True, deferred=True)
     image_sha256: Mapped[str] = mapped_column(String(64), index=True)
     image_dhash: Mapped[str] = mapped_column(String(16), default="")
     duplicate_of_id: Mapped[int | None] = mapped_column(
