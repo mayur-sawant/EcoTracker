@@ -1,0 +1,98 @@
+.sightings-page {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.sightings-toolbar,
+.sighting-card,
+.sighting-editor,
+.sightings-empty {
+  border: 1px solid #dce7df;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(26 63 39 / 6%);
+}
+
+.sightings-toolbar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.sightings-search {
+  flex: 1;
+  max-width: 620px;
+}
+
+.sightings-search label,
+.sighting-edit-form label {
+  display: grid;
+  gap: 0.45rem;
+  color: #31463a;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.sightings-search > div {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.45rem;
+}
+
+.sightings-search input,
+.sighting-edit-form input:not([type="checkbox"]),
+.sighting-edit-form textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cbd9cf;
+  border-radius: 9px;
+  padding: 0.7rem 0.8rem;
+  color: #1e3025;
+  background: #fff;
+  font: inherit;
+}
+
+.sightings-count { margin: 0 0 0.7rem; color: #627368; }
+.sightings-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.sighting-card { padding: 1.2rem; }
+.sighting-card-heading { display: flex; justify-content: space-between; gap: 1rem; }
+.sighting-card h3 { margin: 0; color: #193c28; }
+.sighting-scientific { margin: 0.25rem 0 0; color: #69796e; font-style: italic; }
+.sighting-status { height: fit-content; border-radius: 999px; padding: 0.35rem 0.6rem; background: #eff6ef; color: #315b3e; font-size: 0.82rem; }
+.sighting-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; margin: 1.2rem 0; }
+.sighting-facts div { min-width: 0; }
+.sighting-facts dt { color: #718076; font-size: 0.78rem; }
+.sighting-facts dd { margin: 0.2rem 0 0; color: #25382c; overflow-wrap: anywhere; }
+.text-button { border: 0; padding: 0.35rem 0; color: #287345; background: transparent; font: inherit; font-weight: 650; cursor: pointer; }
+.sighting-editor { padding: 1.4rem; }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.section-heading h2 { margin: 0; color: #193c28; }
+.eyebrow { margin: 0 0 0.35rem; color: #62826a; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.09em; }
+.sighting-edit-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.2rem; }
+.sighting-notes-field { grid-column: 1 / -1; }
+.sighting-edit-form textarea { resize: vertical; }
+.save-option { display: flex !important; align-items: center; gap: 0.6rem !important; }
+.sightings-error { color: #a52e2e; }
+.sightings-message,.sightings-empty { padding: 1.5rem; color: #637469; }
+.sightings-empty h2 { margin: 0 0 0.4rem; color: #244b31; }
+.sightings-empty p { margin: 0; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: 1.1rem; padding: 0.8rem; color: #526459; }
+.pagination-button { border: 1px solid #d1ded4; border-radius: 8px; padding: 0.55rem 0.8rem; color: #315b3e; background: white; font: inherit; cursor: pointer; }
+.pagination-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+@media (max-width: 720px) {
+  .sightings-toolbar { align-items: stretch; flex-direction: column; }
+  .sightings-count { margin: 0; }
+  .sightings-list { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .sightings-search > div { flex-direction: column; }
+  .sighting-edit-form { grid-template-columns: 1fr; }
+  .sighting-notes-field { grid-column: auto; }
+  .sighting-card-heading { flex-direction: column; }
+  .sighting-status { width: fit-content; }
+  .pagination { gap: 0.55rem; font-size: 0.85rem; }
+}
