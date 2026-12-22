@@ -1,4 +1,4 @@
-import { API_BASE_URL, getApiErrorMessage } from "../lib/api/client";
+import { API_BASE_URL, apiHeaders, getApiErrorMessage } from "../lib/api/client";
 
 export type IdentifyOptions = {
   observer: string;
@@ -65,6 +65,7 @@ export async function identifyImage(
 
   const response = await fetch(`${API_BASE_URL}/api/v1/identify`, {
     method: "POST",
+    headers: apiHeaders(),
     body: form,
   });
 

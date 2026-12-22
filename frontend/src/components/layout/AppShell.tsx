@@ -1,4 +1,5 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { checkApiHealth } from "../../lib/api/client";
 import type { PageName } from "../../types/navigation";
 
 type AppShellProps = {
@@ -22,6 +23,16 @@ function AppShell({
   onNavigate,
   children,
 }: AppShellProps) {
+  const [apiOnline, setApiOnline] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    const refresh = () => { void checkApiHealth().then((online) => { if (active) setApiOnline(online); }); };
+    refresh();
+    const timer = window.setInterval(refresh, 30000);
+    return () => { active = false; window.clearInterval(timer); };
+  }, []);
+
   return (
     <div className="app-shell">
       <aside className="sidebar">
@@ -65,9 +76,9 @@ function AppShell({
       <main className="main-panel">
         <header className="topbar">
           <span className="breadcrumb">Workspace / {activePage}</span>
-          <span className="connection-status">
+          <span className={`connection-status ${apiOnline === true ? "is-online" : apiOnline === false ? "is-offline" : ""}`}>
             <span className="status-dot" />
-            API connection comes next
+            {apiOnline === true ? "API connected" : apiOnline === false ? "API unavailable" : "Connecting to API…"}
           </span>
         </header>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { getSightings, updateSighting, type Sighting } from "./api";
+import { getSightings, getStats, updateSighting, type Sighting, type Stats } from "./api";
 import "./SightingsPage.css";
 
 
@@ -194,6 +194,8 @@ function SightingsPage() {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const [items, setItems] = useState<Sighting[]>([]);
+  const [statusDistribution, setStatusDistribution] = useState<Stats["status_distribution"]>([]);
+  const [chartError, setChartError] = useState<string | null>(null);
   const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -236,6 +238,14 @@ function SightingsPage() {
     };
   }, [query, page]);
 
+  useEffect(() => {
+    let active = true;
+    getStats(query)
+      .then((summary) => { if (active) { setStatusDistribution(summary.status_distribution); setChartError(null); } })
+      .catch((requestError: unknown) => { if (active) setChartError(requestError instanceof Error ? requestError.message : "Could not load status chart."); });
+    return () => { active = false; };
+  }, [query]);
+
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPage(0);
@@ -273,6 +283,26 @@ function SightingsPage() {
           {total} {total === 1 ? "sighting" : "sightings"}
         </p>
       </div>
+
+      <section className="status-chart-card" aria-labelledby="status-chart-title">
+        <div className="section-heading">
+          <div><p className="eyebrow">CONSERVATION SNAPSHOT</p><h2 id="status-chart-title">Detected species by conservation status</h2></div>
+          <span className="status-chart-total">{statusDistribution.reduce((sum, item) => sum + item.sightings, 0)} records</span>
+        </div>
+        {chartError && <p className="sightings-error" role="alert">{chartError}</p>}
+        {!chartError && statusDistribution.length === 0 && <p className="status-chart-empty">No status data is available for these sightings yet.</p>}
+        {statusDistribution.length > 0 && <div className="status-chart" role="img" aria-label={statusDistribution.map((item) => `${item.status}: ${item.sightings} sightings`).join("; ")}>
+          {statusDistribution.map((item) => {
+            const totalStatusSightings = statusDistribution.reduce((sum, entry) => sum + entry.sightings, 0);
+            const percent = totalStatusSightings ? (item.sightings / totalStatusSightings) * 100 : 0;
+            return <div className="status-chart-row" key={item.code}>
+              <div className="status-chart-label"><strong>{item.code}</strong><span>{item.status}</span></div>
+              <div className="status-chart-track"><span style={{ width: `${percent}%`, backgroundColor: item.color }} /></div>
+              <strong className="status-chart-count">{item.sightings}</strong>
+            </div>;
+          })}
+        </div>}
+      </section>
 
       {loading && <p className="sightings-message">Loading sightings…</p>}
 

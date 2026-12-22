@@ -1,4 +1,4 @@
-import { API_BASE_URL, getApiErrorMessage } from "../lib/api/client";
+import { API_BASE_URL, apiHeaders, getApiErrorMessage } from "../lib/api/client";
 
 export type Sighting = {
   id: number;
@@ -38,6 +38,7 @@ export async function getSightings(
 
   const response = await fetch(
     `${API_BASE_URL}/api/v1/sightings?${params.toString()}`,
+    { headers: apiHeaders() },
   );
 
   if (!response.ok) {
@@ -45,6 +46,62 @@ export async function getSightings(
   }
 
   return (await response.json()) as SightingPage;
+}
+
+export type Stats = {
+  total_sightings: number;
+  species_richness: number;
+  threatened_sightings: number;
+  open_alerts: number;
+  top_species: Array<{ common_name: string; scientific_name: string; status_code: string; sightings: number; individuals: number }>;
+  status_distribution: Array<{ code: string; status: string; sightings: number; color: string }>;
+};
+
+export async function getStats(query = ""): Promise<Stats> {
+  const params = new URLSearchParams();
+  if (query.trim()) params.set("q", query.trim());
+  const suffix = params.size ? `?${params.toString()}` : "";
+  const response = await fetch(`${API_BASE_URL}/api/v1/stats${suffix}`, { headers: apiHeaders() });
+  if (!response.ok) throw new Error(await getApiErrorMessage(response));
+  return (await response.json()) as Stats;
+}
+
+export type Species = {
+  scientific_name: string;
+  common_name: string;
+  status: string;
+  status_code: string;
+  taxonomic_class: string;
+  population: number | null;
+};
+
+export async function getSpecies(query: string): Promise<Species[]> {
+  const params = new URLSearchParams({ q: query, limit: "100" });
+  const response = await fetch(`${API_BASE_URL}/api/v1/species?${params}`, { headers: apiHeaders() });
+  if (!response.ok) throw new Error(await getApiErrorMessage(response));
+  return (await response.json()) as Species[];
+}
+
+export type Alert = {
+  id: number;
+  sighting_id: number;
+  created_at: string;
+  level: string;
+  message: string;
+  acknowledged: boolean;
+  delivered: boolean;
+};
+
+export async function getAlerts(): Promise<Alert[]> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/alerts?limit=100`, { headers: apiHeaders() });
+  if (!response.ok) throw new Error(await getApiErrorMessage(response));
+  return (await response.json()) as Alert[];
+}
+
+export async function acknowledgeAlert(id: number): Promise<Alert> {
+  const response = await fetch(`${API_BASE_URL}/api/v1/alerts/${id}/ack`, { method: "POST", headers: apiHeaders() });
+  if (!response.ok) throw new Error(await getApiErrorMessage(response));
+  return (await response.json()) as Alert;
 }
 
 
@@ -64,7 +121,7 @@ export async function updateSighting(
   const response = await fetch(`${API_BASE_URL}/api/v1/sightings/${id}`, {
     method: "PATCH",
     headers: {
-      "Content-Type": "application/json",
+      ...Object.fromEntries(apiHeaders({ "Content-Type": "application/json" })),
     },
     body: JSON.stringify(changes),
   });

@@ -5,6 +5,8 @@ import type { PageName } from "./types/navigation";
 import "./App.css";
 import IdentifyPage from "./identify/IdentifyPage";
 import SightingsPage from "./sightings/SightingsPage";
+import AlertsPage from "./features/alerts/AlertsPage";
+import SpeciesPage from "./features/species/SpeciesPage";
 
 const pageDescriptions: Record<PageName, string> = {
   Overview: "A clear view of the wildlife activity you record.",
@@ -29,16 +31,11 @@ function App() {
   <IdentifyPage />
   ) : activePage === "Sightings" ? (
   <SightingsPage />
-) : (
-  
-  <section className="activity-card">
-    <p className="eyebrow">{activePage.toUpperCase()}</p>
-    <h2>{activePage} page is coming next</h2>
-    <p className="page-description">
-      We’ll build this feature as its own component.
-    </p>
-  </section>
-)}
+  ) : activePage === "Alerts" ? (
+  <AlertsPage />
+  ) : activePage === "Species" ? (
+  <SpeciesPage />
+      ) : null}
     </AppShell>
   );
 }
